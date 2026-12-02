@@ -9,7 +9,9 @@ This folder is the whole website: pages, shop, music player, songs, covers, admi
 2. **File → Add local repository →** choose this `237-records-website` folder. If it asks to create a repository, click **create a repository**, then **Create repository**.
 3. Click **Publish repository**, keep **Keep this code private** ticked, and click **Publish**.
 
-**Or in the browser (no install)**
+**Or in the browser (no install).** Warning: GitHub's browser upload often skips folders. If your repository shows only a few files and no `public` folder, Vercel fails with *No Output Directory named "public" found*. Use GitHub Desktop instead, or check that `public`, `api`, `functions`, `supabase` and `scripts` all appear on GitHub after uploading.
+
+**Browser steps**
 1. On github.com click **+ → New repository**, name it `237-records-website`, choose **Private**, and create it.
 2. Click **uploading an existing file** and drag in the *contents* of this folder (not the folder itself). GitHub accepts 100 files per upload, so drag `public/assets/images` in a second round if it refuses. Click **Commit changes**.
 
@@ -96,10 +98,20 @@ The same code runs on Vercel. `api/*.js` are thin Vercel entry points around the
 npx vercel deploy --prod
 ```
 
-3. In Vercel go to **Project → Settings → Environment Variables** and add `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `FLW_SECRET_KEY` and `FLW_WEBHOOK_HASH`. Then redeploy.
+3. In Vercel go to **Project → Settings → Environment Variables** and add `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `FLW_SECRET_KEY`, `FLW_WEBHOOK_HASH` and `ADMIN_SETUP_CODE` (a long secret code you choose; see *Your admin login*). Then redeploy.
 4. Your address is `https://<project>.vercel.app`. Use it in Supabase (Authentication → URL Configuration) and in the Flutterwave webhook (`/api/flutterwave-webhook`).
 
 Local test of the Vercel setup: `npm run dev:vercel` (http://127.0.0.1:3000, uses `.dev.vars`).
+
+## Your admin login (first time)
+
+1. In Vercel go to **Settings → Environment Variables** and add `ADMIN_SETUP_CODE` with a long secret code only you know, e.g. `237-vado-setup-2026-x9`. Redeploy.
+2. In Supabase go to **Authentication → Sign In / Providers** and make sure **Allow new users to sign up** is **on** for this one step.
+3. Open `https://<your-site>/admin`, click **First time? Create the admin account**, and enter your email, a password of at least 10 characters, and the setup code.
+   - If Supabase asks you to confirm your email, click the link in the email, then sign in on `/admin` with the same email and password. You become the admin automatically.
+4. Afterwards, turn **Allow new users to sign up** back **off** in Supabase and delete `ADMIN_SETUP_CODE` in Vercel. The setup only ever works while there is no admin.
+
+To add more admins later, see step 1.6 under *Go live*.
 
 ## Go live: step by step
 

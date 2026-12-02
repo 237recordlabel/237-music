@@ -4,3 +4,4 @@ SUPABASE_PUBLISHABLE_KEY=paste-local-anon-key
 SUPABASE_SECRET_KEY=paste-local-service-role-key
 FLW_SECRET_KEY=FLWSECK_TEST-your-test-secret
 FLW_WEBHOOK_HASH=any-long-random-text
+ADMIN_SETUP_CODE=choose-a-long-secret-code
